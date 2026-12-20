@@ -31,3 +31,7 @@ Las rutas `/api/*` desconocidas devuelven 404 en JSON.
 
 - `PORT`: puerto de escucha (por defecto `3000`).
 - `APP_NAME`: nombre mostrado en la interfaz y en `/health` (por defecto `LeadBoard`).
+
+## Variante estática (Vite)
+
+Para compilar el tablero sin servidor Express y desplegarlo en alojamiento estático, consulta [Static deployment](docs/STATIC-DEPLOYMENT.md). Esta variante requiere Node.js 22.12+ (rama 22 actualizada) y utiliza datos sintéticos, no un API remoto.

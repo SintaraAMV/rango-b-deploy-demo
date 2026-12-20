@@ -53,3 +53,36 @@ the folder itself. Existing hosting access is required.
 Provider settings are prepared, not proof of remote deployments. Cloudflare,
 Vercel and Hostinger remain unverified until a real deployment and checks are
 recorded. No credentials or paid services are needed for the build itself.
+
+
+## Direct upload and remote smoke check
+
+For a dedicated Cloudflare Pages demo using Direct Upload, download the
+`leadboard-static-dist` ZIP from the successful CI run and upload it via the
+dashboard. The archive contains index.html and assets/ at its root.
+A Direct Upload project cannot later switch to Git integration; create a
+separate Git-integrated project instead if automatic deployment is needed.
+
+- Validated build: [CI run 50684326639](https://github.com/SintaraAMV/rango-b-deploy-demo/actions/runs/50684326639)
+- Build commit: `c922f4ac3a36d7b2d8a9547eb7ab589b1480dda8`
+- Build ZIP SHA-256: `f4d89865a0b977d2a1a07b737f770332b29a1681a3f2e21011251ad7a1922383`
+
+After deployment, run the dependency-free HTTP smoke check:
+
+```sh
+node scripts/check-static.mjs https://YOUR-DEMO.pages.dev/
+```
+
+Use a trailing slash for a deployment in a subdirectory. The check verifies
+HTTP 200, HTML and asset MIME types, and embedded synthetic data. It does not
+replace interactive browser tests. The CI artifact passed this check when
+served locally under /preview/ on 2026-12-20. No external provider has yet
+been verified.
+
+Vercel Hobby is restricted to personal or non-commercial use. Confirm the
+appropriate plan and authorization before publishing a business portfolio.
+Do not purchase hosting solely to complete this demonstration without approval.
+
+Provider documentation:
+- https://developers.cloudflare.com/pages/get-started/direct-upload/
+- https://vercel.com/legal/terms

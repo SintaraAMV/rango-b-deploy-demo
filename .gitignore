@@ -3,3 +3,9 @@ node_modules/
 *.log
 logs/
 .DS_Store
+
+dist/
+.env.*
+!.env.example
+playwright-report/
+test-results/

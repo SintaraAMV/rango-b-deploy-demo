@@ -18,7 +18,22 @@ function showMessage(text) {
   els.message.hidden = !text;
 }
 
+// The Vite build embeds synthetic fixtures. Express continues using its live API.
+const snapshotNode = document.getElementById('leadboard-static-data');
+const snapshot = snapshotNode ? JSON.parse(snapshotNode.textContent) : null;
+
 async function fetchJson(url) {
+  if (snapshot) {
+    const route = new URL(url, window.location.origin);
+    if (route.pathname === '/api/config') return snapshot.config;
+    if (route.pathname === '/api/leads') {
+      const status = route.searchParams.get('status');
+      if (!status) return snapshot.leads;
+      if (!snapshot.config.statuses.includes(status)) throw new Error('Estado inválido');
+      return snapshot.leads.filter((lead) => lead.status === status);
+    }
+    throw new Error('Ruta de demostración no disponible');
+  }
   const res = await fetch(url);
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || 'Error de red');

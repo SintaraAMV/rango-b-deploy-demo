@@ -4,7 +4,11 @@
   "description": "Tablero sencillo para consultar leads comerciales",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:deploy": "playwright test"
   },
   "engines": {
     "node": ">=18"
@@ -12,5 +16,9 @@
   "license": "MIT",
   "dependencies": {
     "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "vite": "8.4.4"
   }
 }
